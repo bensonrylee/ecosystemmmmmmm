@@ -1,103 +1,179 @@
-import Image from "next/image";
+'use client'
+import Link from 'next/link'
+import { FloatingNav } from '@/components/ui/navigation/FloatingNav'
+import { ArrowRight, Globe, MapPin, Shield, Zap, Users, Star } from 'lucide-react'
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen bg-gradient-to-br from-black via-slate-900 to-blue-900">
+      <FloatingNav />
+      
+      {/* Hero Section */}
+      <section className="container mx-auto px-4 pt-32 pb-20">
+        <div className="text-center max-w-4xl mx-auto">
+          <h1 className="text-5xl md:text-7xl font-bold mb-6">
+            <span className="neon-text">The Universal</span>
+            <br />
+            Service Ecosystem
+          </h1>
+          <p className="text-xl md:text-2xl text-white/70 mb-8">
+            Book anything, offer anything, instantly. The operating system for real-world interactions.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+            <Link href="/explore" className="button-primary flex items-center justify-center gap-2">
+              Start Exploring <ArrowRight size={18} />
+            </Link>
+            <Link href="/auth/sign-up" className="button-secondary">
+              Become a Provider
+            </Link>
+          </div>
+          
+          {/* Stats */}
+          <div className="grid grid-cols-3 gap-8 glass-card p-8 rounded-2xl">
+            <div>
+              <div className="text-3xl font-bold neon-green">10K+</div>
+              <div className="text-sm text-white/70">Active Services</div>
+            </div>
+            <div>
+              <div className="text-3xl font-bold neon-blue">50K+</div>
+              <div className="text-sm text-white/70">Users</div>
+            </div>
+            <div>
+              <div className="text-3xl font-bold neon-purple">4.9★</div>
+              <div className="text-sm text-white/70">Avg Rating</div>
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </section>
+
+      {/* Features Grid */}
+      <section className="container mx-auto px-4 py-20">
+        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
+          Everything You Need, <span className="neon-text">One Platform</span>
+        </h2>
+        
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="glass-card p-6 hover:scale-105 transition-transform">
+            <div className="w-12 h-12 rounded-lg neon-gradient flex items-center justify-center text-black mb-4">
+              <MapPin size={24} />
+            </div>
+            <h3 className="text-xl font-semibold mb-2">Local Services</h3>
+            <p className="text-white/70">
+              Find trusted professionals in your neighborhood. From home cleaning to personal training.
+            </p>
+          </div>
+          
+          <div className="glass-card p-6 hover:scale-105 transition-transform">
+            <div className="w-12 h-12 rounded-lg neon-gradient flex items-center justify-center text-black mb-4">
+              <Globe size={24} />
+            </div>
+            <h3 className="text-xl font-semibold mb-2">Global Marketplace</h3>
+            <p className="text-white/70">
+              Connect with freelancers and experts worldwide. Web development, design, consulting.
+            </p>
+          </div>
+          
+          <div className="glass-card p-6 hover:scale-105 transition-transform">
+            <div className="w-12 h-12 rounded-lg neon-gradient flex items-center justify-center text-black mb-4">
+              <Shield size={24} />
+            </div>
+            <h3 className="text-xl font-semibold mb-2">Secure Escrow</h3>
+            <p className="text-white/70">
+              Payment protection for every transaction. Funds released only when you&apos;re satisfied.
+            </p>
+          </div>
+          
+          <div className="glass-card p-6 hover:scale-105 transition-transform">
+            <div className="w-12 h-12 rounded-lg neon-gradient-2 flex items-center justify-center text-black mb-4">
+              <Zap size={24} />
+            </div>
+            <h3 className="text-xl font-semibold mb-2">Instant Booking</h3>
+            <p className="text-white/70">
+              Real-time availability. Book services instantly with automated scheduling.
+            </p>
+          </div>
+          
+          <div className="glass-card p-6 hover:scale-105 transition-transform">
+            <div className="w-12 h-12 rounded-lg neon-gradient-2 flex items-center justify-center text-black mb-4">
+              <Users size={24} />
+            </div>
+            <h3 className="text-xl font-semibold mb-2">Community Biomes</h3>
+            <p className="text-white/70">
+              Join interest-based groups. Organize events, share resources, build connections.
+            </p>
+          </div>
+          
+          <div className="glass-card p-6 hover:scale-105 transition-transform">
+            <div className="w-12 h-12 rounded-lg neon-gradient-2 flex items-center justify-center text-black mb-4">
+              <Star size={24} />
+            </div>
+            <h3 className="text-xl font-semibold mb-2">Trust System</h3>
+            <p className="text-white/70">
+              Verified profiles, reviews, and identity verification for complete peace of mind.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section className="container mx-auto px-4 py-20">
+        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
+          How It <span className="neon-text">Works</span>
+        </h2>
+        
+        <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+          <div className="text-center">
+            <div className="w-16 h-16 rounded-full neon-gradient flex items-center justify-center text-black font-bold text-2xl mx-auto mb-4">
+              1
+            </div>
+            <h3 className="text-xl font-semibold mb-2">Search & Discover</h3>
+            <p className="text-white/70">
+              Find exactly what you need - locally or globally. Filter by location, price, availability.
+            </p>
+          </div>
+          
+          <div className="text-center">
+            <div className="w-16 h-16 rounded-full neon-gradient flex items-center justify-center text-black font-bold text-2xl mx-auto mb-4">
+              2
+            </div>
+            <h3 className="text-xl font-semibold mb-2">Book & Pay Securely</h3>
+            <p className="text-white/70">
+              Instant booking with escrow protection. Your payment is safe until service completion.
+            </p>
+          </div>
+          
+          <div className="text-center">
+            <div className="w-16 h-16 rounded-full neon-gradient flex items-center justify-center text-black font-bold text-2xl mx-auto mb-4">
+              3
+            </div>
+            <h3 className="text-xl font-semibold mb-2">Rate & Grow</h3>
+            <p className="text-white/70">
+              Leave reviews, build your reputation, and become part of the ecosystem.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="container mx-auto px-4 py-20">
+        <div className="glass-card p-12 text-center border border-[#00FFAD]/20">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            Ready to Join the <span className="neon-text">Revolution?</span>
+          </h2>
+          <p className="text-xl text-white/70 mb-8 max-w-2xl mx-auto">
+            Whether you need a service or want to offer one, ECOSYSTEM is your universal platform for everything.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/explore" className="button-primary">
+              Find Services
+            </Link>
+            <Link href="/provider/onboarding" className="button-secondary">
+              Start Earning
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
-  );
+  )
 }
